@@ -1,4 +1,4 @@
-import * as Cesium from “cesium”;
+import * as Cesium from "cesium";
 
 const fixWebGL = (WebGLType) => {
 if (!WebGLType) return;
@@ -68,5 +68,5 @@ viewer.camera.flyTo({
 }
 
 startSimulator().catch(error => {
-console.error(“Flight simulator failed:”, error);
+console.error("Flight simulator failed:", error);
 });
