@@ -62,28 +62,7 @@ viewer.entities.add({
     }
 });
 
-// BOEING 737-100 AIRCRAFT
 
-const aircraftPosition = Cesium.Cartesian3.fromDegrees(
-    3.3212,
-    6.5774,
-    45
-);
-
-viewer.entities.add({
-    name: "Boeing 737-100",
-
-    position: aircraftPosition,
-
-    model: {
-        uri: "/aircraft/boeing737-100.glb",
-        scale: 1,
-        minimumPixelSize: 80,
-        maximumScale: 200
-    }
-});
-
-console.log("Boeing 737-100 loading...");
 // CAMERA POSITION
 
 viewer.camera.flyTo({
