@@ -1,24 +1,24 @@
-import * as Cesium from "cesium";
+import * as Cesium from “cesium”;
 
 const fixWebGL = (WebGLType) => {
-    if (!WebGLType) return;
+if (!WebGLType) return;
 
-    const original = WebGLType.prototype.getParameter;
+const original = WebGLType.prototype.getParameter;
+WebGLType.prototype.getParameter = function (parameter) {
+    const result = original.call(this, parameter);
+    if (parameter === 0x846E &&
+        (!result || result.length < 2)) {
+        return new Float32Array([1, 1]);
+    }
+    return result;
+};
 
-    WebGLType.prototype.getParameter = function (parameter) {
-        const result = original.call(this, parameter);
-
-        if (parameter === 0x846E &&
-            (!result || result.length < 2)) {
-            return new Float32Array([1, 1]);
-        }
-
-        return result;
-    };
 };
 
 fixWebGL(window.WebGLRenderingContext);
 fixWebGL(window.WebGL2RenderingContext);
+
+async function startSimulator() {
 
 const viewer = new Cesium.Viewer("cesiumContainer", {
     terrain: Cesium.Terrain.fromWorldTerrain(),
@@ -28,13 +28,10 @@ const viewer = new Cesium.Viewer("cesiumContainer", {
     sceneModePicker: true,
     baseLayerPicker: true
 });
-
 const buildings = await Cesium.createOsmBuildingsAsync();
 viewer.scene.primitives.add(buildings);
-
 const longitude = 3.3212;
 const latitude = 6.5774;
-
 viewer.entities.add({
     position: Cesium.Cartesian3.fromDegrees(
         longitude, latitude, 100
@@ -54,7 +51,6 @@ viewer.entities.add({
         style: Cesium.LabelStyle.FILL_AND_OUTLINE
     }
 });
-
 viewer.camera.flyTo({
     destination: Cesium.Cartesian3.fromDegrees(
         longitude,
@@ -67,4 +63,10 @@ viewer.camera.flyTo({
         roll: 0
     },
     duration: 5
+});
+
+}
+
+startSimulator().catch(error => {
+console.error(“Flight simulator failed:”, error);
 });
