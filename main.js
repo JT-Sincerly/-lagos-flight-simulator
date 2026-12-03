@@ -4,12 +4,19 @@ Cesium.Ion.defaultAccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZS
 
 async function startSimulator() {
     const viewer = new Cesium.Viewer("cesiumContainer", {
-        terrain: Cesium.Terrain.fromWorldTerrain(),
-        baseLayer: Cesium.ImageryLayer.fromWorldImagery(),
-        animation: false,
-        timeline: false,
-        sceneModePicker: true,
-        baseLayerPicker: true
+    terrain: Cesium.Terrain.fromWorldTerrain(),
+    baseLayer: Cesium.ImageryLayer.fromWorldImagery(),
+    animation: false,
+    timeline: false,
+    sceneModePicker: true,
+    baseLayerPicker: true,
+
+    contextOptions: {
+        webgl: {
+            powerPreference: "default"
+        }
+    }
+});
     });
 
     const buildings = await Cesium.createOsmBuildingsAsync();
