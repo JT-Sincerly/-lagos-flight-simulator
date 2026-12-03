@@ -67,7 +67,7 @@ viewer.entities.add({
 const aircraftPosition = Cesium.Cartesian3.fromDegrees(
     3.3212,
     6.5774,
-    30
+    45
 );
 
 viewer.entities.add({
@@ -84,7 +84,21 @@ viewer.entities.add({
 });
 
 console.log("Boeing 737-100 loading...");
+// CAMERA POSITION
 
+viewer.camera.flyTo({
+    destination: Cesium.Cartesian3.fromDegrees(
+        longitude,
+        latitude,
+        1500
+    ),
+    orientation: {
+        heading: Cesium.Math.toRadians(0),
+        pitch: Cesium.Math.toRadians(-35),
+        roll: 0
+    },
+    duration: 5
+});
 // CAMERA
 
 viewer.camera.flyTo({
