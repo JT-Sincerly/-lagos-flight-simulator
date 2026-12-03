@@ -1,5 +1,7 @@
 import * as Cesium from "cesium";
+import * as Cesium from "cesium";
 
+Cesium.Ion.defaultAccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6IlV0em1tNzBNd3N5ZThVZ00iLCJqdGkiOiI3YWY5MDVlZC05YjZhLTQzYWQtYjYyYS00MGQ2N2FjNWEyNTkiLCJpZCI6NTYxNDQxLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoidW5kZWZpbmVkX2RlZmF1bHQiLCJpYXQiOjE3OTYyMzY4NTN9.IwLXvuGAW8en2Ahrl42_DxhvWc2XEEgQYFUU_86TvB8";
 const fixWebGL = (WebGLType) => {
 if (!WebGLType) return;
 
